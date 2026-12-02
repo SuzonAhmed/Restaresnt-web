@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSTERIA VERA — Wood-Fired Gastronomy &amp; Cellar</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            parchment: '#F7F4EE',
+            espresso: '#131110',
+            bordeaux: '#7A2E2E',
+            olive: '#4B5B44',
+            warmCard: '#EFECE3',
+            darkCard: '#1C1917',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #F7F4EE;
+      --bg-secondary: #EFECE3;
+      --text-primary: #131110;
+      --text-muted: #5E5953;
+      --border-color: #DDD7CB;
+      --accent: #7A2E2E;
+    }
+
+    html.dark {
+      --bg-primary: #131110;
+      --bg-secondary: #1C1917;
+      --text-primary: #F3EFE6;
+      --text-muted: #A39D93;
+      --border-color: #2C2825;
+      --accent: #B84A4A;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-x: hidden;
+    }
+
+    /* Tactile Linen / Paper Grain Overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    html.dark .grain-overlay {
+      opacity: 0.048;
+    }
+
+    .border-hairline {
+      border-color: var(--border-color);
+    }
+
+    .bg-surface {
+      background-color: var(--bg-secondary);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#7A2E2E] selection:text-white">
+
+  <!-- Tactile Grain -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-[120] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP EDITORIAL NAVIGATION                                              -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 inset-x-0 z-50 border-b border-hairline backdrop-blur-md bg-[#F7F4EE]/85 dark:bg-[#131110]/85 transition-colors">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Restaurant Wordmark -->
+      <a href="#" class="flex items-center gap-3 group">
+        <span class="w-8 h-8 rounded-full border border-hairline flex items-center justify-center font-serif italic text-base font-semibold group-hover:bg-[#7A2E2E] group-hover:text-white group-hover:border-[#7A2E2E] transition-colors">
+          V
+        </span>
+        <div class="flex flex-col">
+          <span class="font-serif text-xl font-semibold tracking-wide leading-none">OSTERIA VERA</span>
+          <span class="font-mono text-[9px] uppercase tracking-[0.2em] opacity-60 mt-0.5">Hearth &bull; Cellar &bull; Harvest</span>
+        </div>
+      </a>
+
+      <!-- Center Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm">
+        <a href="#menu" class="hover:text-[#7A2E2E] transition-colors">Seasonal Menu</a>
+        <a href="#tasting" class="hover:text-[#7A2E2E] transition-colors">Tasting Menu</a>
+        <a href="#terroir" class="hover:text-[#7A2E2E] transition-colors">Hearth &amp; Cellar</a>
+        <button onclick="openLookupModal()" class="hover:text-[#7A2E2E] transition-colors">Modify Booking</button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-3">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" aria-label="Toggle evening mode" class="w-9 h-9 rounded-full border border-hairline flex items-center justify-center hover:border-[#7A2E2E] transition-colors">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Reserve Table CTA -->
+        <a href="#reserve" class="px-4 py-2 rounded-full bg-[#7A2E2E] text-white hover:bg-[#632424] text-xs font-mono uppercase tracking-wider transition-colors">
+          Reserve a Table
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- 1. EDITORIAL HERO SHOWCASE                                          -->
+    <!-- =================================================================== -->
+    <section class="border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24 lg:py-28">
+        <!-- Top Service Status Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-hairline reveal">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-hairline bg-surface text-xs font-mono">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+            <span>WINTER HARVEST MENU &bull; DINNER SERVICE 17:30 — 23:00</span>
+          </div>
+          <div id="service-ledger-status" class="font-mono text-xs opacity-65">
+            CONNECTING RESERVATION LEDGER...
+          </div>
+        </div>
+
+        <!-- Asymmetric Editorial Hero -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-10 sm:pt-14 items-end">
+          <div class="lg:col-span-8 reveal">
+            <div class="font-mono text-xs uppercase tracking-[0.22em] text-[#7A2E2E] mb-4">
+              42 Via delle Terme &bull; Wood-Fired Cooking
+            </div>
+            <h1 class="font-serif text-5xl sm:text-7xl lg:text-[5.2rem] font-medium tracking-tight leading-[0.98]">
+              Wild-foraged ingredients, <span class="italic text-[#7A2E2E]">ember-roasted</span> over white oak.
+            </h1>
+          </div>
+
+          <div class="lg:col-span-4 space-y-6 reveal">
+            <p class="text-sm sm:text-base leading-relaxed opacity-80">
+              Osteria Vera celebrates hyper-seasonal farming, hand-rolled ancient grain pastas, and low-intervention cellar bottles—cooked exclusively over open hearth fire.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#reserve" class="px-6 py-3.5 rounded-full bg-[#131110] text-[#F7F4EE] dark:bg-[#F3EFE6] dark:text-[#131110] hover:bg-[#7A2E2E] dark:hover:bg-[#7A2E2E] dark:hover:text-white text-sm font-medium transition-colors">
+                Book Evening Seating &rarr;
+              </a>
+              <a href="#menu" class="px-5 py-3.5 rounded-full border border-hairline text-xs font-mono uppercase hover:border-[#7A2E2E] transition-colors">
+                Read Menu
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Dining Room & Hours Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-px bg-[#DDD7CB] dark:bg-[#2C2825] border border-hairline rounded-2xl overflow-hidden mt-16 reveal">
+          <div class="bg-[#F7F4EE] dark:bg-[#131110] p-6">
+            <div class="font-mono text-[11px] uppercase opacity-60">Evening Service</div>
+            <div class="font-serif text-2xl mt-1">Tue – Sun, 17:30 – 23:00</div>
+          </div>
+          <div class="bg-[#F7F4EE] dark:bg-[#131110] p-6">
+            <div class="font-mono text-[11px] uppercase opacity-60">Chef's Hearth Counter</div>
+            <div class="font-serif text-2xl mt-1">8 Seats &bull; 7-Course Tasting</div>
+          </div>
+          <div class="bg-[#F7F4EE] dark:bg-[#131110] p-6">
+            <div class="font-mono text-[11px] uppercase opacity-60">Cellar List</div>
+            <div class="font-serif text-2xl mt-1">340+ Biodynamic Labels</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. SEASONAL A LA CARTE MENU (COURSE FILTERING & DIETARY TAGS)       -->
+    <!-- =================================================================== -->
+    <section id="menu" class="border-b border-hairline py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Header & Course Tabs -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-hairline reveal">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-[#7A2E2E]">01 / Carta Stagionale</span>
+            <h2 class="font-serif text-4xl sm:text-6xl font-medium mt-2">
+              Evening <span class="italic">Menu</span>
+            </h2>
+          </div>
+
+          <!-- Course Filter Buttons -->
+          <div id="course-filters" class="flex flex-wrap gap-2">
+            <button data-course="All" class="course-btn active px-4 py-2 rounded-full text-xs font-mono border border-hairline bg-[#131110] text-[#F7F4EE] dark:bg-[#F3EFE6] dark:text-[#131110] transition-all">
+              All Courses
+            </button>
+            <button data-course="Antipasti" class="course-btn px-4 py-2 rounded-full text-xs font-mono border border-hairline hover:border-[#7A2E2E] transition-all">
+              Antipasti
+            </button>
+            <button data-course="Primi" class="course-btn px-4 py-2 rounded-full text-xs font-mono border border-hairline hover:border-[#7A2E2E] transition-all">
+              Primi (Pasta)
+            </button>
+            <button data-course="Secondi" class="course-btn px-4 py-2 rounded-full text-xs font-mono border border-hairline hover:border-[#7A2E2E] transition-all">
+              Secondi (Hearth)
+            </button>
+            <button data-course="Dolci" class="course-btn px-4 py-2 rounded-full text-xs font-mono border border-hairline hover:border-[#7A2E2E] transition-all">
+              Dolci &amp; Cellar
+            </button>
+          </div>
+        </div>
+
+        <!-- Dietary Legend -->
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-b border-hairline font-mono text-[11px] opacity-70">
+          <div>Menu updates daily based on morning market harvest.</div>
+          <div class="flex items-center gap-4">
+            <span>[V] Vegetarian</span>
+            <span>[GF] Gluten-Free</span>
+            <span>[WF] Wood-Fired</span>
+          </div>
+        </div>
+
+        <!-- Editorial Two-Column Menu Ledger -->
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-14 divide-y md:divide-y-0 divide-[#DDD7CB] dark:divide-[#2C2825] mt-6">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. CHEF'S 7-COURSE TASTING EXPERIENCE                               -->
+    <!-- =================================================================== -->
+    <section id="tasting" class="border-b border-hairline py-20 sm:py-28 bg-surface">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+          <div class="lg:col-span-6 space-y-6">
+            <span class="font-mono text-xs uppercase tracking-widest text-[#7A2E2E]">02 / Degustazione d'Inverno</span>
+            <h2 class="font-serif text-4xl sm:text-6xl font-medium leading-[1.05]">
+              Seven courses shaped by <span class="italic">smoke, salt,</span> and cellar aging.
+            </h2>
+            <p class="text-sm sm:text-base opacity-80 leading-relaxed">
+              Served for the entire table or at the eight-seat walnut hearth counter. Our sommelier curates an optional five-pour flight highlighting volcanic-soil whites and library Nebbiolo vintages.
+            </p>
+            <div class="flex flex-wrap items-center gap-6 pt-2 border-t border-hairline font-mono text-xs">
+              <div>
+                <div class="opacity-60">TASTING MENU</div>
+                <div class="text-lg font-semibold text-[#7A2E2E] mt-0.5">$145 / guest</div>
+              </div>
+              <div>
+                <div class="opacity-60">CELLAR WINE PAIRING</div>
+                <div class="text-lg font-semibold mt-0.5">+$85 / guest</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="p-6 sm:p-9 rounded-2xl border border-hairline bg-[#F7F4EE] dark:bg-[#131110] space-y-4">
+              <div class="font-mono text-xs uppercase tracking-widest opacity-60 pb-3 border-b border-hairline">
+                Sample Tasting Progression
+              </div>
+              <div class="space-y-3 font-serif text-xl">
+                <div class="flex justify-between"><span>I. Smoked Chestnut Broth &amp; Black Truffle</span><span class="font-mono text-xs opacity-50 self-center">HARVEST</span></div>
+                <div class="flex justify-between"><span>II. Line-Caught Amberjack, Bergamot &amp; Olive Oil</span><span class="font-mono text-xs opacity-50 self-center">COAST</span></div>
+                <div class="flex justify-between"><span>III. Hand-Cut Tajarin, 36-Month Parmigiano</span><span class="font-mono text-xs opacity-50 self-center">PASTA</span></div>
+                <div class="flex justify-between"><span>IV. Ember-Charred Wild Turbot, Sea Fennel</span><span class="font-mono text-xs opacity-50 self-center">HEARTH</span></div>
+                <div class="flex justify-between"><span>V. Dry-Aged Duck Crown, Sour Cherry Jus</span><span class="font-mono text-xs opacity-50 self-center">FIRE</span></div>
+                <div class="flex justify-between"><span>VI. Roasted Hazelnut Gelato &amp; Aged Balsamico</span><span class="font-mono text-xs opacity-50 self-center">DOLCE</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. INTERACTIVE TABLE RESERVATION ENGINE (CONNECTED TO FIRESTORE)    -->
+    <!-- =================================================================== -->
+    <section id="reserve" class="border-b border-hairline py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <!-- Left Info -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <span class="font-mono text-xs uppercase tracking-widest text-[#7A2E2E]">03 / Table Reservations</span>
+            <h2 class="font-serif text-4xl sm:text-6xl font-medium leading-[1.05]">
+              Reserve your evening <span class="italic">at the table.</span>
+            </h2>
+            <p class="text-sm sm:text-base opacity-80 leading-relaxed">
+              We release tables thirty days in advance. Select your party size, date, seating preference, and evening time slot—your reservation is confirmed immediately in our Maître D' service book.
+            </p>
+
+            <div class="p-5 rounded-2xl border border-hairline bg-surface space-y-2.5 text-xs font-mono">
+              <div class="font-semibold text-[#7A2E2E]">PRIVATE DINING &amp; PARTIES OF 7+</div>
+              <p class="opacity-75 leading-relaxed">
+                For our private cellar room (up to 14 guests), please note your occasion in the dietary &amp; notes field or call +39 055 294 810.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Interactive Reservation Form -->
+          <div class="lg:col-span-7 reveal">
+            <form id="reservation-form" class="p-6 sm:p-10 rounded-2xl border border-hairline bg-surface space-y-6">
+              <!-- Step 1: Party Size & Date -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-mono text-xs uppercase tracking-wider opacity-70 mb-2">01. Party Size</label>
+                  <select id="res-guests" class="w-full px-4 py-3 rounded-xl border border-hairline bg-[#F7F4EE] dark:bg-[#131110] text-sm font-mono focus:outline-none focus:border-[#7A2E2E]">
+                    <option value="2 Guests">2 Guests</option>
+                    <option value="3 Guests">3 Guests</option>
+                    <option value="4 Guests">4 Guests</option>
+                    <option value="5 Guests">5 Guests</option>
+                    <option value="6 Guests">6 Guests</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="res-date" class="block font-mono text-xs uppercase tracking-wider opacity-70 mb-2">02. Evening Date *</label>
+                  <input id="res-date" type="date" required
+                    class="w-full px-4 py-3 rounded-xl border border-hairline bg-[#F7F4EE] dark:bg-[#131110] text-sm font-mono focus:outline-none focus:border-[#7A2E2E]" />
+                </div>
+              </div>
+
+              <!-- Step 2: Seating Area -->
+              <div>
+                <label class="block font-mono text-xs uppercase tracking-wider opacity-70 mb-2.5">03. Seating Environment</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="seating-area-group">
+                  <button type="button" data-area="Main Dining Room" class="area-pill active px-3.5 py-2.5 rounded-xl border border-[#7A2E2E] bg-[#7A2E2E] text-white text-xs font-mono transition-all">
+                    Main Dining Room
+                  </button>
+                  <button type="button" data-area="Chef's Hearth Counter" class="area-pill px-3.5 py-2.5 rounded-xl border border-hairline text-xs font-mono hover:border-[#7A2E2E] transition-all">
+                    Hearth Counter
+                  </button>
+                  <button type="button" data-area="Garden Courtyard" class="area-pill px-3.5 py-2.5 rounded-xl border border-hairline text-xs font-mono hover:border-[#7A2E2E] transition-all">
+                    Garden Courtyard
+                  </button>
+                </div>
+                <input type="hidden" id="res-area" value="Main Dining Room" />
+              </div>
+
+              <!-- Step 3: Live Time Slot Selector -->
+              <div>
+                <div class="flex items-center justify-between mb-2.5">
+                  <label class="font-mono text-xs uppercase tracking-wider opacity-70">04. Available Evening Seatings</label>
+                  <span class="font-mono text-[11px] opacity-60">Live availability</span>
+                </div>
+                <div id="time-slots-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                  <!-- Populated dynamically with live booked-slot awareness -->
+                </div>
+                <input type="hidden" id="res-time" value="19:30" />
+              </div>
+
+              <!-- Step 4: Guest Details -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input id="res-name" type="text" required placeholder="Guest Name *"
+                  class="px-4 py-3 rounded-xl border border-hairline bg-[#F7F4EE] dark:bg-[#131110] text-sm focus:outline-none focus:border-[#7A2E2E]" />
+                <input id="res-email" type="email" required placeholder="Email Address *"
+                  class="px-4 py-3 rounded-xl border border-hairline bg-[#F7F4EE] dark:bg-[#131110] text-sm focus:outline-none focus:border-[#7A2E2E]" />
+                <input id="res-phone" type="tel" required placeholder="Mobile Phone *"
+                  class="px-4 py-3 rounded-xl border border-hairline bg-[#F7F4EE] dark:bg-[#131110] text-sm focus:outline-none focus:border-[#7A2E2E]" />
+              </div>
+
+              <div>
+                <input id="res-notes" type="text" placeholder="Allergies, tasting menu preference, or celebration notes (optional)"
+                  class="w-full px-4 py-3 rounded-xl border border-hairline bg-[#F7F4EE] dark:bg-[#131110] text-sm focus:outline-none focus:border-[#7A2E2E]" />
+              </div>
+
+              <button type="submit" id="confirm-res-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#7A2E2E] text-white text-sm font-medium hover:bg-[#632424] transition-colors">
+                Confirm Table Reservation &rarr;
+              </button>
+
+              <!-- Live Booking Receipt -->
+              <div id="res-confirmation-box" class="hidden p-5 rounded-xl border border-emerald-700/40 bg-emerald-500/10 space-y-1.5 text-xs font-mono">
+                <div class="font-bold text-sm text-emerald-800 dark:text-emerald-300">Table Confirmed in Service Ledger</div>
+                <p>Booking Code: <strong id="res-receipt-code" class="text-[#7A2E2E]"></strong> &bull; <span id="res-receipt-summary"></span></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. HEARTH & CELLAR PHILOSOPHY                                       -->
+    <!-- =================================================================== -->
+    <section id="terroir" class="py-20 sm:py-24 bg-surface">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+        <div class="space-y-2">
+          <div class="font-mono text-xs text-[#7A2E2E]">01 // WHITE OAK HEARTH</div>
+          <h3 class="font-serif text-2xl font-semibold">Live Fire &amp; Ember</h3>
+          <p class="text-sm opacity-75 leading-relaxed">No gas burners touch our proteins. We season split white oak and olive wood for twelve months to achieve clean, aromatic heat.</p>
+        </div>
+        <div class="space-y-2">
+          <div class="font-mono text-xs text-[#7A2E2E]">02 // STONE-MILLED FLOUR</div>
+          <h3 class="font-serif text-2xl font-semibold">Heritage Grain Pasta</h3>
+          <p class="text-sm opacity-75 leading-relaxed">Every morning at 08:00, our pastaia rolls Senatore Cappelli and Saragolla wheat doughs by hand using bronze-cut brass tools.</p>
+        </div>
+        <div class="space-y-2">
+          <div class="font-mono text-xs text-[#7A2E2E]">03 // LOW-INTERVENTION CELLAR</div>
+          <h3 class="font-serif text-2xl font-semibold">Volcanic &amp; Alpine Vines</h3>
+          <p class="text-sm opacity-75 leading-relaxed">Our subterranean cellar houses 340 grower-producers farming organically across Piedmont, Etna, and the Friuli hills.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER WITH GUEST LOOKUP & MAÎTRE D' CONSOLE                          -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-hairline py-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="space-y-1">
+        <div class="font-serif text-lg font-semibold">OSTERIA VERA</div>
+        <div class="font-mono text-xs opacity-60">42 Via delle Terme &bull; Open Tuesday – Sunday from 17:30</div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 text-xs font-mono">
+        <button onclick="openLookupModal()" class="px-3.5 py-1.5 rounded-full border border-hairline hover:border-[#7A2E2E] hover:text-[#7A2E2E] transition-colors">
+          View / Cancel Reservation
+        </button>
+
+        <!-- Maître D' Console Trigger (Passcode: 1234) -->
+        <button onclick="openMaitreDModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-hairline hover:border-[#7A2E2E] hover:text-[#7A2E2E] transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Maître D' Console</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- GUEST RESERVATION LOOKUP & CANCELLATION MODAL                         -->
+  <!-- ===================================================================== -->
+  <div id="lookup-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 sm:p-6">
+    <div class="absolute inset-0 bg-black/65 backdrop-blur-sm" onclick="closeLookupModal()"></div>
+    <div class="relative max-w-xl w-full rounded-2xl bg-[#F7F4EE] dark:bg-[#131110] border border-hairline p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between pb-4 border-b border-hairline">
+        <h3 class="font-serif text-2xl font-semibold">Manage Your Reservation</h3>
+        <button onclick="closeLookupModal()" class="px-3 py-1 rounded-full border border-hairline text-xs font-mono">Close</button>
+      </div>
+      <p class="text-xs opacity-75">Enter your Booking Code (e.g. VERA-3910) or guest email address to inspect or cancel your table.</p>
+      <form id="lookup-res-form" class="flex gap-2">
+        <input id="lookup-query" type="text" required placeholder="Booking Code or Email..."
+          class="flex-1 px-4 py-2.5 rounded-xl border border-hairline bg-surface text-sm font-mono focus:outline-none focus:border-[#7A2E2E]" />
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#7A2E2E] text-white text-xs font-mono uppercase">Find</button>
+      </form>
+      <div id="lookup-results" class="space-y-3 max-h-64 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAÎTRE D' SERVICE & MENU CONSOLE (PASSCODE: 1234)                     -->
+  <!-- ===================================================================== -->
+  <div id="maitred-modal" class="fixed inset-0 z-[105] hidden flex items-center justify-center p-4 sm:p-6">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeMaitreDModal()"></div>
+    <div class="relative max-w-4xl w-full max-h-[90vh] overflow-y-auto rounded-2xl bg-[#F7F4EE] dark:bg-[#131110] border border-hairline p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between pb-5 border-b border-hairline">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#7A2E2E]"></span>
+          <h3 class="font-serif text-2xl font-semibold">Osteria Vera — Maître D' Service Book</h3>
+        </div>
+        <button onclick="closeMaitreDModal()" class="px-3.5 py-1.5 rounded-full border border-hairline text-xs font-mono">Close</button>
+      </div>
+
+      <!-- Passcode View -->
+      <div id="md-pin-view" class="py-12 max-w-md mx-auto text-center space-y-5">
+        <div class="font-mono text-xs uppercase tracking-widest text-[#7A2E2E]">Host Stand Access</div>
+        <h4 class="font-serif text-3xl font-semibold">Enter Service Passcode</h4>
+        <div class="p-3 rounded-xl border border-hairline bg-surface font-mono text-xs">
+          Demo Passcode: <strong class="text-[#7A2E2E]">1234</strong>
+        </div>
+        <form id="md-pin-form" class="flex gap-2">
+          <input id="md-pin-input" type="password" maxlength="8" placeholder="1234" required
+            class="flex-1 px-4 py-3 rounded-xl border border-hairline bg-surface text-center font-mono tracking-widest focus:outline-none focus:border-[#7A2E2E]" />
+          <button type="submit" class="px-6 py-3 rounded-xl bg-[#7A2E2E] text-white text-sm font-medium">Unlock</button>
+        </form>
+      </div>
+
+      <!-- Authenticated Console -->
+      <div id="md-dashboard-view" class="hidden pt-6 space-y-6">
+        <div class="flex flex-wrap gap-2 border-b border-hairline pb-4">
+          <button onclick="switchMdTab('bookings')" id="md-tab-bookings" class="px-4 py-2 rounded-full text-xs font-mono bg-[#131110] text-[#F7F4EE] dark:bg-[#F3EFE6] dark:text-[#131110]">
+            Evening Reservations (<span id="md-res-count">0</span>)
+          </button>
+          <button onclick="switchMdTab('menu')" id="md-tab-menu" class="px-4 py-2 rounded-full text-xs font-mono border border-hairline">
+            Seasonal Menu Editor (<span id="md-menu-count">0</span>)
+          </button>
+        </div>
+
+        <!-- TAB 1: RESERVATIONS -->
+        <div id="md-panel-bookings" class="space-y-3">
+          <div id="md-bookings-list" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 2: ADD / MANAGE MENU DISHES -->
+        <div id="md-panel-menu" class="hidden space-y-6">
+          <form id="add-dish-form" class="p-5 rounded-xl border border-hairline bg-surface space-y-4">
+            <div class="font-mono text-xs uppercase tracking-wider text-[#7A2E2E]">+ Add Daily Harvest Dish</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="nd-title" type="text" placeholder="Dish Name *" required
+                class="px-3.5 py-2.5 rounded-lg border border-hairline bg-[#F7F4EE] dark:bg-[#131110] text-sm" />
+              <select id="nd-course" class="px-3.5 py-2.5 rounded-lg border border-hairline bg-[#F7F4EE] dark:bg-[#131110] text-sm">
+                <option value="Antipasti">Antipasti</option>
+                <option value="Primi">Primi (Pasta)</option>
+                <option value="Secondi">Secondi (Hearth)</option>
+                <option value="Dolci">Dolci &amp; Cellar</option>
+              </select>
+              <input id="nd-price" type="number" min="5" placeholder="Price USD (e.g. 34) *" required
+                class="px-3.5 py-2.5 rounded-lg border border-hairline bg-[#F7F4EE] dark:bg-[#131110] text-sm" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="nd-tags" type="text" placeholder="Tags (e.g. V, GF, WF)"
+                class="px-3.5 py-2.5 rounded-lg border border-hairline bg-[#F7F4EE] dark:bg-[#131110] text-sm" />
+              <input id="nd-pairing" type="text" placeholder="Sommelier Pairing (e.g. Etna Bianco 2022)"
+                class="px-3.5 py-2.5 rounded-lg border border-hairline bg-[#F7F4EE] dark:bg-[#131110] text-sm" />
+            </div>
+            <input id="nd-desc" type="text" placeholder="Ingredients & preparation notes..." required
+              class="w-full px-3.5 py-2.5 rounded-lg border border-hairline bg-[#F7F4EE] dark:bg-[#131110] text-sm" />
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-[#7A2E2E] text-white text-xs font-mono uppercase">
+              Publish Dish to Evening Menu
+            </button>
+          </form>
+
+          <div id="md-menu-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION & FIREBASE FIRESTORE LOGIC                                -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // -----------------------------------------------------------------------
+    // 1. SEASONAL MENU SEED DATA
+    // -----------------------------------------------------------------------
+    const SEED_MENU = [
+      {
+        id: "dish-1",
+        course: "Antipasti",
+        title: "Ember-Roasted Bone Marrow & Sourdough",
+        price: 24,
+        tags: "WF",
+        pairing: "Barbaresco 2019",
+        description: "Split femur roasted over white oak coals, pickled green walnut, wild parsley salad, charred country levain."
+      },
+      {
+        id: "dish-2",
+        course: "Antipasti",
+        title: "Castelfranco Radicchio & Aged Gorgonzola",
+        price: 19,
+        tags: "V, GF",
+        pairing: "Friulano Collio 2022",
+        description: "Bitter winter leaves, toasted Piedmont hazelnuts, wildflower honey, 18-month mountain blue cheese."
+      },
+      {
+        id: "dish-3",
+        course: "Primi",
+        title: "Hand-Cut Tajarin with Black Norcia Truffle",
+        price: 38,
+        tags: "V",
+        pairing: "Barolo Serralunga 2018",
+        description: "Forty-yolk heritage wheat ribbons tossed in cultured alpine butter and shaved Umbrian black truffle."
+      },
+      {
+        id: "dish-4",
+        course: "Primi",
+        title: "Braised Wild Boar Ragu Pappardelle",
+        price: 32,
+        tags: "WF",
+        pairing: "Chianti Classico Riserva",
+        description: "Slow-braised Tuscan boar shoulder with juniper, rosemary, and aged Pecorino Romano."
+      },
+      {
+        id: "dish-5",
+        course: "Secondi",
+        title: "Wood-Fired Bistecca alla Fiorentina (for Two)",
+        price: 118,
+        tags: "GF, WF",
+        pairing: "Brunello di Montalcino 2017",
+        description: "45-day dry-aged Chianina porterhouse seared over glowing olive embers, flaky sea salt, rosemary oil."
+      },
+      {
+        id: "dish-6",
+        course: "Secondi",
+        title: "Whole Hearth-Roasted Branzino",
+        price: 44,
+        tags: "GF, WF",
+        pairing: "Etna Bianco Superiore",
+        description: "Wild Mediterranean sea bass stuffed with Meyer lemon, fennel fronds, and blistered Taggiasca olives."
+      },
+      {
+        id: "dish-7",
+        course: "Dolci",
+        title: "Smoked Mascarpone Tiramisu",
+        price: 16,
+        tags: "V",
+        pairing: "Vin Santo del Chianti",
+        description: "Espresso-soaked savoiardi, single-origin dark cacao, whipped mascarpone lightly kissed with hearth smoke."
+      },
+      {
+        id: "dish-8",
+        course: "Dolci",
+        title: "Olive Oil Cake & Blood Orange",
+        price: 15,
+        tags: "V",
+        pairing: "Moscato d'Asti",
+        description: "First-press Sicilian olive oil sponge, caramelized Moro blood orange segments, crème fraîche."
+      }
+    ];
+
+    const EVENING_SLOTS = ["17:30", "18:15", "19:00", "19:30", "20:15", "21:00"];
+
+    // -----------------------------------------------------------------------
+    // 2. APPLICATION STATE
+    // -----------------------------------------------------------------------
+    let state = {
+      menu: [...SEED_MENU],
+      reservations: [],
+      activeCourse: "All",
+      selectedDate: "",
+      selectedTime: "19:30",
+      selectedArea: "Main Dining Room",
+      dbReady: false,
+      db: null,
+      appId: "default-app-id"
+    };
+
+    // Set default date to tomorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    state.selectedDate = tomorrow.toISOString().split("T")[0];
+    document.getElementById("res-date").value = state.selectedDate;
+    document.getElementById("res-date").min = new Date().toISOString().split("T")[0];
+
+    // -----------------------------------------------------------------------
+    // 3. FIREBASE INITIALIZATION & REALTIME LISTENERS
+    // -----------------------------------------------------------------------
+    async function initBackend() {
+      const statusEl = document.getElementById("service-ledger-status");
+      try {
+        if (typeof __firebase_config === "undefined") {
+          throw new Error("Sandbox preview mode");
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        state.appId = typeof __app_id !== "undefined" ? __app_id : "osteria-vera-app";
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        state.db = db;
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        if (!auth.currentUser) return;
+        state.dbReady = true;
+        if (statusEl) statusEl.textContent = "LIVE RESERVATION LEDGER SYNCED";
+
+        // Listen to Custom Menu Dishes
+        const menuCol = collection(db, "artifacts", state.appId, "public", "data", "vera_menu");
+        onSnapshot(
+          menuCol,
+          (snap) => {
+            const customDishes = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            customDishes.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            state.menu = [...customDishes, ...SEED_MENU];
+            renderMenu();
+            renderMdMenu();
+          },
+          (err) => console.error("Menu snapshot error:", err)
+        );
+
+        // Listen to Live Table Reservations
+        const resCol = collection(db, "artifacts", state.appId, "public", "data", "vera_reservations");
+        onSnapshot(
+          resCol,
+          (snap) => {
+            const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            state.reservations = items;
+            renderTimeSlots();
+            renderMdBookings();
+          },
+          (err) => console.error("Reservations snapshot error:", err)
+        );
+      } catch (err) {
+        console.warn("Running with local reservation ledger:", err.message);
+        if (statusEl) statusEl.textContent = "SERVICE LEDGER READY";
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. RENDER SEASONAL MENU
+    // -----------------------------------------------------------------------
+    function renderMenu() {
+      const grid = document.getElementById("menu-grid");
+      const filtered = state.activeCourse === "All"
+        ? state.menu
+        : state.menu.filter((d) => d.course === state.activeCourse);
+
+      grid.innerHTML = filtered.map((dish) => {
+        const tagBadges = (dish.tags || "")
+          .split(",")
+          .map((t) => t.trim())
+          .filter(Boolean)
+          .map((t) => `<span class="px-1.5 py-0.5 rounded border border-hairline font-mono text-[10px] opacity-75">${escapeHtml(t)}</span>`)
+          .join("");
+
+        return `
+          <div class="py-6 border-b border-hairline flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-baseline justify-between gap-4">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-[#7A2E2E]">${escapeHtml(dish.course)}</span>
+                  ${tagBadges}
+                </div>
+                <span class="font-mono text-sm font-medium">$${dish.price}</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold mt-1">${escapeHtml(dish.title)}</h3>
+              <p class="text-sm opacity-80 mt-1.5 leading-relaxed">${escapeHtml(dish.description)}</p>
+            </div>
+            ${dish.pairing ? `<div class="font-mono text-[11px] opacity-60 pt-1">Cellar Note: ${escapeHtml(dish.pairing)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. RENDER LIVE EVENING TIME SLOTS
+    // -----------------------------------------------------------------------
+    function renderTimeSlots() {
+      const grid = document.getElementById("time-slots-grid");
+      const dateVal = document.getElementById("res-date").value;
+
+      // Count active bookings per time slot for the chosen date (capacity = 3 tables per slot)
+      grid.innerHTML = EVENING_SLOTS.map((slot) => {
+        const bookedCount = state.reservations.filter(
+          (r) => r.date === dateVal && r.time === slot && r.status !== "Cancelled"
+        ).length;
+        const isFull = bookedCount >= 3;
+        const isSelected = state.selectedTime === slot && !isFull;
+
+        return `
+          <button type="button" onclick="selectTimeSlot('${slot}')" ${isFull ? 'disabled' : ''}
+            class="py-2.5 px-2 rounded-xl border font-mono text-xs transition-all
+            ${isFull ? 'border-hairline opacity-35 cursor-not-allowed line-through' : ''}
+            ${isSelected ? 'border-[#7A2E2E] bg-[#7A2E2E] text-white' : 'border-hairline hover:border-[#7A2E2E]'}">
+            ${slot}
+          </button>
+        `;
+      }).join("");
+    }
+
+    window.selectTimeSlot = function(slot) {
+      state.selectedTime = slot;
+      document.getElementById("res-time").value = slot;
+      renderTimeSlots();
+    };
+
+    document.getElementById("res-date").addEventListener("change", (e) => {
+      state.selectedDate = e.target.value;
+      renderTimeSlots();
+    });
+
+    // Seating Area Pills
+    document.querySelectorAll(".area-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".area-pill").forEach((p) => {
+          p.classList.remove("border-[#7A2E2E]", "bg-[#7A2E2E]", "text-white");
+          p.classList.add("border-hairline");
+        });
+        pill.classList.remove("border-hairline");
+        pill.classList.add("border-[#7A2E2E]", "bg-[#7A2E2E]", "text-white");
+        state.selectedArea = pill.dataset.area;
+        document.getElementById("res-area").value = pill.dataset.area;
+      });
+    });
+
+    // Course Filter Buttons
+    document.querySelectorAll(".course-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".course-btn").forEach((b) => {
+          b.classList.remove("bg-[#131110]", "text-[#F7F4EE]", "dark:bg-[#F3EFE6]", "dark:text-[#131110]");
+        });
+        btn.classList.add("bg-[#131110]", "text-[#F7F4EE]", "dark:bg-[#F3EFE6]", "dark:text-[#131110]");
+        state.activeCourse = btn.dataset.course;
+        renderMenu();
+      });
+    });
+
+    // -----------------------------------------------------------------------
+    // 6. SUBMIT RESERVATION TO FIRESTORE
+    // -----------------------------------------------------------------------
+    document.getElementById("reservation-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("confirm-res-btn");
+      btn.disabled = true;
+      btn.textContent = "Securing Table...";
+
+      const bookingCode = "VERA-" + Math.floor(1000 + Math.random() * 9000);
+      const payload = {
+        bookingCode,
+        guests: document.getElementById("res-guests").value,
+        date: document.getElementById("res-date").value,
+        time: document.getElementById("res-time").value,
+        area: document.getElementById("res-area").value,
+        guestName: document.getElementById("res-name").value.trim(),
+        guestEmail: document.getElementById("res-email").value.trim(),
+        guestPhone: document.getElementById("res-phone").value.trim(),
+        notes: document.getElementById("res-notes").value.trim(),
+        status: "Confirmed",
+        createdAtMs: Date.now()
+      };
+
+      try {
+        if (state.dbReady && state.db) {
+          const resCol = collection(state.db, "artifacts", state.appId, "public", "data", "vera_reservations");
+          await addDoc(resCol, {
+            ...payload,
+            createdAt: serverTimestamp()
+          });
+        } else {
+          state.reservations.unshift({ id: bookingCode, ...payload });
+          renderTimeSlots();
+          renderMdBookings();
+        }
+
+        document.getElementById("res-receipt-code").textContent = `#${bookingCode}`;
+        document.getElementById("res-receipt-summary").textContent =
+          `${payload.guests} on ${payload.date} at ${payload.time} (${payload.area})`;
+        document.getElementById("res-confirmation-box").classList.remove("hidden");
+
+        document.getElementById("res-name").value = "";
+        document.getElementById("res-email").value = "";
+        document.getElementById("res-phone").value = "";
+        document.getElementById("res-notes").value = "";
+        showToast(`Table confirmed: #${bookingCode}`);
+      } catch (err) {
+        console.error("Reservation error:", err);
+        showToast("Unable to save booking. Please try again.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Confirm Table Reservation →";
+      }
+    });
+
+    // -----------------------------------------------------------------------
+    // 7. GUEST LOOKUP & CANCELLATION MODAL
+    // -----------------------------------------------------------------------
+    window.openLookupModal = function() {
+      document.getElementById("lookup-modal").classList.remove("hidden");
+    };
+
+    window.closeLookupModal = function() {
+      document.getElementById("lookup-modal").classList.add("hidden");
+    };
+
+    document.getElementById("lookup-res-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = document.getElementById("lookup-query").value.trim().toLowerCase().replace(/^#/, "");
+      const resultsEl = document.getElementById("lookup-results");
+
+      const matches = state.reservations.filter(
+        (r) =>
+          r.bookingCode.toLowerCase().includes(q) ||
+          r.guestEmail.toLowerCase().includes(q)
+      );
+
+      if (!matches.length) {
+        resultsEl.innerHTML = `<div class="p-4 rounded-xl border border-hairline text-xs font-mono opacity-70">No reservation found for "${escapeHtml(q)}".</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = matches.map((r) => `
+        <div class="p-4 rounded-xl border border-hairline bg-surface flex items-center justify-between gap-4 text-xs font-mono">
+          <div class="space-y-1">
+            <div class="font-bold text-[#7A2E2E]">#${escapeHtml(r.bookingCode)} — ${escapeHtml(r.status)}</div>
+            <div>${escapeHtml(r.guestName)} &bull; ${escapeHtml(r.guests)}</div>
+            <div>${escapeHtml(r.date)} at ${escapeHtml(r.time)} (${escapeHtml(r.area)})</div>
+          </div>
+          ${r.status !== "Cancelled"
+            ? `<button onclick="updateReservationStatus('${r.id}', 'Cancelled'); closeLookupModal();" class="px-3 py-1.5 rounded-lg border border-hairline text-red-600 dark:text-red-400">Cancel Table</button>`
+            : ""
+          }
+        </div>
+      `).join("");
+    });
+
+    // -----------------------------------------------------------------------
+    // 8. MAÎTRE D' CONSOLE (PASSCODE: 1234)
+    // -----------------------------------------------------------------------
+    window.openMaitreDModal = function() {
+      document.getElementById("maitred-modal").classList.remove("hidden");
+    };
+
+    window.closeMaitreDModal = function() {
+      document.getElementById("maitred-modal").classList.add("hidden");
+    };
+
+    document.getElementById("md-pin-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (document.getElementById("md-pin-input").value.trim() === "1234") {
+        document.getElementById("md-pin-view").classList.add("hidden");
+        document.getElementById("md-dashboard-view").classList.remove("hidden");
+        renderMdBookings();
+        renderMdMenu();
+        showToast("Maître D' service book unlocked.");
+      } else {
+        showToast("Invalid passcode. Use 1234.");
+      }
+    });
+
+    window.switchMdTab = function(tab) {
+      document.getElementById("md-panel-bookings").classList.toggle("hidden", tab !== "bookings");
+      document.getElementById("md-panel-menu").classList.toggle("hidden", tab !== "menu");
+
+      document.getElementById("md-tab-bookings").className =
+        tab === "bookings"
+          ? "px-4 py-2 rounded-full text-xs font-mono bg-[#131110] text-[#F7F4EE] dark:bg-[#F3EFE6] dark:text-[#131110]"
+          : "px-4 py-2 rounded-full text-xs font-mono border border-hairline";
+
+      document.getElementById("md-tab-menu").className =
+        tab === "menu"
+          ? "px-4 py-2 rounded-full text-xs font-mono bg-[#131110] text-[#F7F4EE] dark:bg-[#F3EFE6] dark:text-[#131110]"
+          : "px-4 py-2 rounded-full text-xs font-mono border border-hairline";
+    };
+
+    function renderMdBookings() {
+      const container = document.getElementById("md-bookings-list");
+      const countEl = document.getElementById("md-res-count");
+      if (countEl) countEl.textContent = state.reservations.length;
+
+      if (!state.reservations.length) {
+        container.innerHTML = `<div class="p-8 rounded-xl border border-hairline text-center text-xs font-mono opacity-65">No table reservations logged yet. Book a table through the form above to manage service here.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.reservations.map((r) => `
+        <div class="p-4 rounded-xl border border-hairline bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-sm text-[#7A2E2E]">#${escapeHtml(r.bookingCode)}</span>
+              <span class="font-semibold">${escapeHtml(r.guestName)}</span>
+              <span>(${escapeHtml(r.guests)})</span>
+            </div>
+            <div>${escapeHtml(r.date)} at <strong>${escapeHtml(r.time)}</strong> &bull; ${escapeHtml(r.area)}</div>
+            <div class="opacity-65">${escapeHtml(r.guestEmail)} &bull; ${escapeHtml(r.guestPhone)} ${r.notes ? `• Note: "${escapeHtml(r.notes)}"` : ""}</div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <select onchange="updateReservationStatus('${r.id}', this.value)" class="px-3 py-1.5 rounded-lg border border-hairline bg-[#F7F4EE] dark:bg-[#131110] text-xs font-mono">
+              <option value="Confirmed" ${r.status === "Confirmed" ? "selected" : ""}>Confirmed</option>
+              <option value="Seated" ${r.status === "Seated" ? "selected" : ""}>Seated</option>
+              <option value="Completed" ${r.status === "Completed" ? "selected" : ""}>Completed</option>
+              <option value="Cancelled" ${r.status === "Cancelled" ? "selected" : ""}>Cancelled</option>
+            </select>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.updateReservationStatus = async function(id, status) {
+      try {
+        if (state.dbReady && state.db) {
+          await updateDoc(doc(state.db, "artifacts", state.appId, "public", "data", "vera_reservations", id), { status });
+        } else {
+          const item = state.reservations.find((r) => r.id === id);
+          if (item) item.status = status;
+          renderTimeSlots();
+          renderMdBookings();
+        }
+        showToast(`Reservation status set to ${status}.`);
+      } catch (err) {
+        console.error("Update reservation error:", err);
+      }
+    };
+
+    function renderMdMenu() {
+      const container = document.getElementById("md-menu-list");
+      const countEl = document.getElementById("md-menu-count");
+      if (countEl) countEl.textContent = state.menu.length;
+
+      container.innerHTML = state.menu.map((d) => {
+        const isSeed = String(d.id).startsWith("dish-");
+        return `
+          <div class="p-3.5 rounded-xl border border-hairline flex items-center justify-between gap-3 text-xs font-mono">
+            <div>
+              <span class="font-serif text-lg font-semibold">${escapeHtml(d.title)}</span>
+              <span class="opacity-65 ml-2">${escapeHtml(d.course)} &bull; $${d.price}</span>
+            </div>
+            ${!isSeed ? `<button onclick="deleteDish('${d.id}')" class="px-2.5 py-1 rounded border border-hairline text-red-500">Remove</button>` : `<span class="opacity-45">Core Menu</span>`}
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("add-dish-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const newDish = {
+        title: document.getElementById("nd-title").value.trim(),
+        course: document.getElementById("nd-course").value,
+        price: Number(document.getElementById("nd-price").value),
+        tags: document.getElementById("nd-tags").value.trim(),
+        pairing: document.getElementById("nd-pairing").value.trim(),
+        description: document.getElementById("nd-desc").value.trim(),
+        createdAtMs: Date.now()
+      };
+
+      try {
+        if (state.dbReady && state.db) {
+          const menuCol = collection(state.db, "artifacts", state.appId, "public", "data", "vera_menu");
+          await addDoc(menuCol, newDish);
+        } else {
+          state.menu.unshift({ id: "custom-" + Date.now(), ...newDish });
+          renderMenu();
+          renderMdMenu();
+        }
+        e.target.reset();
+        showToast("Dish published to seasonal menu.");
+      } catch (err) {
+        console.error("Add dish error:", err);
+      }
+    });
+
+    window.deleteDish = async function(id) {
+      if (state.dbReady && state.db) {
+        await deleteDoc(doc(state.db, "artifacts", state.appId, "public", "data", "vera_menu", id));
+      } else {
+        state.menu = state.menu.filter((d) => d.id !== id);
+        renderMenu();
+        renderMdMenu();
+      }
+      showToast("Dish removed from menu.");
+    };
+
+    // -----------------------------------------------------------------------
+    // 9. UI HELPERS & THEME TOGGLE
+    // -----------------------------------------------------------------------
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+    });
+
+    function showToast(msg) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "pointer-events-auto px-4 py-3 rounded-xl border border-hairline bg-[#131110] text-[#F7F4EE] dark:bg-[#F3EFE6] dark:text-[#131110] text-xs font-mono shadow-xl transition-opacity duration-300";
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("visible");
+        });
+      },
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // ESC closes modals
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeLookupModal();
+        closeMaitreDModal();
+      }
+    });
+
+    // Boot App
+    renderMenu();
+    renderTimeSlots();
+    initBackend();
+  </script>
+</body>
+</html>
